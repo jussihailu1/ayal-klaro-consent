@@ -39,6 +39,7 @@
   "scripts": {
     "build": "vite build && tsc -p tsconfig.build.json",
     "check": "tsc --noEmit && vitest run",
+    "prepublishOnly": "npm run check && npm run build && npm audit --omit=dev",
     "test": "vitest run"
   },
   "peerDependencies": {
