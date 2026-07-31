@@ -1,6 +1,6 @@
 {
   "name": "ayal-klaro-consent",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A small, customizable React consent layer powered by Klaro.",
   "homepage": "https://github.com/jussihailu1/ayal-klaro-consent#readme",
   "bugs": {
