@@ -1,0 +1,219 @@
+:root {
+  --ayal-consent-surface: #ffffff;
+  --ayal-consent-text: #1f2420;
+  --ayal-consent-muted: #626861;
+  --ayal-consent-border: #d9ddd8;
+  --ayal-consent-accent: #1f2420;
+  --ayal-consent-accent-text: #ffffff;
+  --ayal-consent-overlay: rgb(21 25 22 / 58%);
+  --ayal-consent-radius: 0.75rem;
+  --ayal-consent-shadow: 0 1.5rem 4rem rgb(21 25 22 / 18%);
+}
+
+.ayal-consent-banner {
+  position: fixed;
+  z-index: 1000;
+  right: 1rem;
+  bottom: 1rem;
+  left: 1rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1.5rem;
+  align-items: center;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1.25rem;
+  border: 1px solid var(--ayal-consent-border);
+  border-radius: var(--ayal-consent-radius);
+  background: var(--ayal-consent-surface);
+  box-shadow: var(--ayal-consent-shadow);
+  color: var(--ayal-consent-text);
+}
+
+.ayal-consent-banner p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.ayal-consent-banner__title {
+  margin-bottom: 0.25rem !important;
+  font-weight: 700;
+}
+
+.ayal-consent-banner a,
+.ayal-consent-dialog a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+.ayal-consent-banner__actions,
+.ayal-consent-dialog footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.ayal-consent-banner button,
+.ayal-consent-dialog button {
+  min-height: 2.75rem;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--ayal-consent-border);
+  border-radius: calc(var(--ayal-consent-radius) * 0.75);
+  background: transparent;
+  color: var(--ayal-consent-text);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.ayal-consent-banner button:hover,
+.ayal-consent-dialog button:hover {
+  border-color: var(--ayal-consent-accent);
+}
+
+.ayal-consent-banner button:focus-visible,
+.ayal-consent-dialog button:focus-visible,
+.ayal-consent-dialog a:focus-visible,
+.ayal-consent-option input:focus-visible {
+  outline: 2px solid var(--ayal-consent-accent);
+  outline-offset: 3px;
+}
+
+.ayal-consent-button--primary {
+  border-color: var(--ayal-consent-accent) !important;
+  background: var(--ayal-consent-accent) !important;
+  color: var(--ayal-consent-accent-text) !important;
+}
+
+.ayal-consent-overlay {
+  position: fixed;
+  z-index: 1010;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow-y: auto;
+  padding: 1rem;
+  background: var(--ayal-consent-overlay);
+}
+
+.ayal-consent-dialog {
+  position: relative;
+  width: min(100%, 42rem);
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+  border: 1px solid var(--ayal-consent-border);
+  border-radius: var(--ayal-consent-radius);
+  background: var(--ayal-consent-surface);
+  box-shadow: var(--ayal-consent-shadow);
+  color: var(--ayal-consent-text);
+}
+
+.ayal-consent-dialog header {
+  padding: 1.5rem 4rem 1.25rem 1.5rem;
+}
+
+.ayal-consent-dialog h2,
+.ayal-consent-dialog p {
+  margin: 0;
+}
+
+.ayal-consent-dialog header p {
+  margin-top: 0.5rem;
+  color: var(--ayal-consent-muted);
+  line-height: 1.6;
+}
+
+.ayal-consent-dialog__close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 2.75rem;
+  padding: 0 !important;
+  font-size: 1.4rem !important;
+}
+
+.ayal-consent-options {
+  border-block: 1px solid var(--ayal-consent-border);
+}
+
+.ayal-consent-option {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--ayal-consent-border);
+  cursor: pointer;
+}
+
+.ayal-consent-option:last-child {
+  border-bottom: 0;
+}
+
+.ayal-consent-option span {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.ayal-consent-option small {
+  color: var(--ayal-consent-muted);
+  line-height: 1.5;
+}
+
+.ayal-consent-option input {
+  width: 1.2rem;
+  height: 1.2rem;
+  flex: 0 0 auto;
+  accent-color: var(--ayal-consent-accent);
+}
+
+.ayal-consent-dialog__empty {
+  padding: 1rem 1.5rem;
+  color: var(--ayal-consent-muted);
+  line-height: 1.6;
+}
+
+.ayal-consent-dialog footer {
+  padding: 1.25rem 1.5rem 1.5rem;
+}
+
+.ayal-consent-dialog footer a {
+  margin-left: auto;
+}
+
+@media (max-width: 720px) {
+  .ayal-consent-banner {
+    grid-template-columns: 1fr;
+  }
+
+  .ayal-consent-banner__actions,
+  .ayal-consent-dialog footer {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .ayal-consent-banner button,
+  .ayal-consent-dialog button {
+    width: 100%;
+  }
+
+  .ayal-consent-dialog footer a {
+    margin: 0.35rem 0 0;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ayal-consent-banner,
+  .ayal-consent-dialog {
+    animation: ayal-consent-enter 160ms ease-out;
+  }
+}
+
+@keyframes ayal-consent-enter {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}

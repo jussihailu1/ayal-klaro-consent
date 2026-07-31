@@ -1,0 +1,68 @@
+{
+  "name": "ayal-klaro-consent",
+  "version": "1.0.0",
+  "description": "A small, customizable React consent layer powered by Klaro.",
+  "homepage": "https://github.com/jussihailu1/ayal-klaro-consent#readme",
+  "bugs": {
+    "url": "https://github.com/jussihailu1/ayal-klaro-consent/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jussihailu1/ayal-klaro-consent.git"
+  },
+  "keywords": [
+    "klaro",
+    "cookie-consent",
+    "react",
+    "nextjs"
+  ],
+  "type": "module",
+  "license": "MIT",
+  "sideEffects": [
+    "./styles.css"
+  ],
+  "files": [
+    "dist",
+    "styles.css",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./styles.css": "./styles.css"
+  },
+  "scripts": {
+    "build": "vite build && tsc -p tsconfig.build.json",
+    "check": "tsc --noEmit && vitest run",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "react": ">=18 <20",
+    "react-dom": ">=18 <20"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.3.0",
+    "@types/node": "^24.0.15",
+    "@types/react": "^19.1.9",
+    "@types/react-dom": "^19.1.7",
+    "@vitejs/plugin-react": "^4.7.0",
+    "jsdom": "^26.1.0",
+    "klaro": "0.7.21",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "typescript": "^5.8.3",
+    "vite": "^7.0.6",
+    "vitest": "^3.2.4"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
